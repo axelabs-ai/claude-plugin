@@ -1,0 +1,15 @@
+{
+  "name": "axelabs-public",
+  "owner": {
+    "name": "AXE Labs",
+    "url": "https://axelabs.ai"
+  },
+  "description": "AXE Labs Claude 플러그인 (공개 판) — 클로드 듀엣·claude.ai·Cowork 에서 AXE 커넥터로 AXE 업무를 한다.",
+  "plugins": [
+    {
+      "name": "axelabs",
+      "source": "./plugins/axelabs",
+      "description": "AXE Labs 플랫폼 — 회사 데이터·수신함·접수·협업 보드·권한을 AXE 커넥터로. 에이전트 CLI 에서 자동 생성."
+    }
+  ]
+}
