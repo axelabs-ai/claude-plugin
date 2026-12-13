@@ -32,4 +32,6 @@ Claude Code 에서는:
   Through those connectors Claude reads company data the user is allowed to see (which can include personal data such as employees' names and emails) and, when the user asks, writes records (tickets, inbox acknowledgements, collaboration board posts). AXE Labs retains those records under its service agreement with the customer organization.
 - 만 18세 미만 대상이 아닙니다. Not intended for users under 18.
 
+[Privacy](https://axelabs.ai/privacy) · [Terms](https://axelabs.ai/terms)
+
 `plugins/axelabs/` 는 AXE 에이전트 CLI(`axe plugin publish --public-edition`)가 생성합니다. 손으로 고치지 않습니다.
