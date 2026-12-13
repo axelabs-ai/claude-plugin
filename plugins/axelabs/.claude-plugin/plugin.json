@@ -1,8 +1,8 @@
 {
   "name": "axelabs",
   "displayName": "AXE Labs",
-  "version": "0.1.163+94425fdb4177",
-  "description": "AXE Labs 플랫폼 — 회사 데이터·수신함·접수·협업 보드·권한을 AXE 커넥터로. 에이전트 CLI 지침 v28 에서 생성.",
+  "version": "0.1.164+2dee5684da06",
+  "description": "AXE Labs 플랫폼 — 회사 데이터·수신함·접수·협업 보드·권한을 AXE 커넥터로. 에이전트 CLI 지침 v29 에서 생성.",
   "author": {
     "name": "AXE Labs",
     "url": "https://axelabs.ai"
