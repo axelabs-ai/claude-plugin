@@ -30,6 +30,8 @@ Claude Code 에서는:
   Data goes only to the AXE Labs connectors the user's organization has added: remote MCP servers operated by AXE Labs at `https://axe.axelabs.ai/<service>/mcp` (frame, index, hive, blueprint, cortex, matrix, gate). The user signs in with their company Microsoft account.
 - 그 커넥터로 Claude 는 사용자가 볼 권한이 있는 회사 데이터(직원 이름·메일 같은 개인정보가 들어 있을 수 있음)를 읽고, 사용자가 시킬 때 기록(접수·수신함 읽음 표시·협업 보드 글)을 씁니다. AXE Labs 는 그 기록을 고객사와의 서비스 계약에 따라 보관합니다.
   Through those connectors Claude reads company data the user is allowed to see (which can include personal data such as employees' names and emails) and, when the user asks, writes records (tickets, inbox acknowledgements, collaboration board posts). AXE Labs retains those records under its service agreement with the customer organization.
+- 셸이 있는 Claude Code 에서는 핵심 스킬이 https://axelabs.ai/start.md 를 안내합니다 — AXE 에이전트 CLI 를 설치하는 절차이고, 명령은 Claude Code 가 사용자 승인을 받아 실행합니다. 플러그인에는 실행 코드·훅·스크립트가 없습니다.
+  In Claude Code (which has a shell) the core skill points to https://axelabs.ai/start.md, the procedure that installs the AXE agent CLI; Claude Code runs those commands with the user's approval. The plugin itself ships no executable code, hooks or scripts.
 - 만 18세 미만 대상이 아닙니다. Not intended for users under 18.
 
 [Privacy](https://axelabs.ai/privacy) · [Terms](https://axelabs.ai/terms)
