@@ -43,7 +43,8 @@ description: AXE Labs 플랫폼(axelabs) — AXE 커넥터로 회사 데이터(�
 | `~/axe-cli/axe ref` | 토큰 `axeref1_<base64url>` 을 풀면 JSON `{iss,k,i}` — iss 가 `axe.axelabs.ai` 이고 k 가 아래 중 하나일 때만 그 도구를 `{<인자>: i}` 로 부른다: blueprint.issue@1.0 → `axe_call` service `blueprint` · tool `get_issue` (idOrIdentifier) · cortex.person@1.0 → `axe_call` service `cortex` · tool `get_person` (person_id) · gate.workflow@1.0 → `axe_call` service `gate` · tool `get_workflow` (workflow_id) · index.deal@1.0 → `axe_call` service `index` · tool `get_deal` (deal_code) | 그 밖의 iss·k 는 부르지 않는다(읽기 전용 도구만 — 토큰은 서명이 없다) |
 | `~/axe-cli/axe inbox` | AXE 커넥터 `inbox_list` `{"unread_only":true,"limit":50}` | 할 일(action)이 있는 항목부터 알린다 |
 | `~/axe-cli/axe inbox --all` | AXE 커넥터 `inbox_list` `{"unread_only":false,"limit":50}` |  |
-| `~/axe-cli/axe inbox ack` | AXE 커넥터 `inbox_ack` `{"ids":["…"]}` | 한 번에 100건까지 — `--all` 은 inbox_list 로 받은 id 로 inbox_ack 를 되풀이한다. in_progress 로 돌아온 것은 다른 대화가 처리 중이라 남긴 것 |
+| `~/axe-cli/axe inbox show` | AXE 커넥터 `inbox_list` `{"unread_only":false,"ids":["…"]}` | 읽음 표시 없이 전문을 본다 |
+| `~/axe-cli/axe inbox ack` | AXE 커넥터 `inbox_ack` `{"ids":["…"]}` | 한 번에 100건까지. `--all` 은 direct_message 를 제외한다. 메시지는 전문 전달 후 한 건씩 확인한다. in_progress 는 다른 대화가 처리 중이라 남긴 것 |
 | `~/axe-cli/axe inbox claim` | CLI 전용 | 집기는 대화 id 를 아는 셸의 로컬 대화(Claude Code·Codex)만 — 커넥터 경로는 할 일 있는 알림을 처리하지 않고 사용자에게 알린다(처리는 Claude Code·Codex 에서) |
 | `~/axe-cli/axe inbox attach` | CLI 전용 | 실시간 깨움은 셸에서 붙은 로컬 대화만 — 커넥터 경로는 작업 단위마다 inbox_list 로 새 알림을 본다 |
 | `~/axe-cli/axe whoami` | AXE 커넥터 `whoami` | 신원 = AXE 커넥터에 로그인한 회사 Microsoft 계정 |
@@ -95,7 +96,7 @@ description: AXE Labs 플랫폼(axelabs) — AXE 커넥터로 회사 데이터(�
 
 ## 4. 듀엣에서
 
-- 아침 브리핑·놓친 일 점검을 할 때는 AXE 수신함(AXE 커넥터 `inbox_list`, 안 읽은 것)에서 할 일(action)이 있는 항목도 함께 알린다 — 읽기만 한다.
+- 아침 브리핑·놓친 일 점검을 할 때는 AXE 수신함(AXE 커넥터 `inbox_list`, 안 읽은 것)에서 할 일(action)이 있는 항목과 AXE 메시지(direct_message)도 함께 알린다 — 읽기만 한다.
 - 처리와 읽음 표시(`inbox_ack`)는 사용자에게 확인받은 뒤에 한다 — 지침의 수신함 규칙 그대로.
 
 ## 5. 셸이 필요한 일
@@ -103,4 +104,4 @@ description: AXE Labs 플랫폼(axelabs) — AXE 커넥터로 회사 데이터(�
 스킬이나 요청이 스크립트 실행·로컬 파일·에이전트 CLI 를 요구하는데 대응표에 커넥터가 없으면, 이 대화에서는 할 수 없다고 한 줄로 말하고 Claude Code(데스크톱 앱 Code 탭)나 Codex 에서 하라고 안내한다. 추측으로 지어내지 않는다.
 
 ---
-생성: axe agent 0.1.169 · 지침 v30 (customer) — 손으로 고치지 않는다; 원본은 에이전트 CLI.
+생성: axe agent 0.1.171 · 지침 v31 (customer) — 손으로 고치지 않는다; 원본은 에이전트 CLI.
