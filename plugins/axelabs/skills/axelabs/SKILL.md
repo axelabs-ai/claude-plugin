@@ -104,4 +104,4 @@ description: AXE Labs 플랫폼(axelabs) — AXE 커넥터로 회사 데이터(�
 스킬이나 요청이 스크립트 실행·로컬 파일·에이전트 CLI 를 요구하는데 대응표에 커넥터가 없으면, 이 대화에서는 할 수 없다고 한 줄로 말하고 Claude Code(데스크톱 앱 Code 탭)나 Codex 에서 하라고 안내한다. 추측으로 지어내지 않는다.
 
 ---
-생성: axe agent 0.1.171 · 지침 v31 (customer) — 손으로 고치지 않는다; 원본은 에이전트 CLI.
+생성: axe agent 0.1.172 · 지침 v31 (customer) — 손으로 고치지 않는다; 원본은 에이전트 CLI.
