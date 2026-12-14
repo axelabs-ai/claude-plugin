@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "AXE": {
+      "type": "http",
+      "url": "https://axelabs.ai/mcp"
+    }
+  }
+}
