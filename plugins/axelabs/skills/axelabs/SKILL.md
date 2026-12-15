@@ -47,6 +47,7 @@ description: AXE Labs 플랫폼(axelabs) — AXE 커넥터로 회사 데이터(�
 | `~/axe-cli/axe inbox ack` | AXE 커넥터 `inbox_ack` `{"ids":["…"]}` | 한 번에 100건까지. `--all` 은 direct_message 를 제외한다. 메시지는 전문 전달 후 한 건씩 확인한다. in_progress 는 다른 대화가 처리 중이라 남긴 것 |
 | `~/axe-cli/axe inbox claim` | CLI 전용 | 집기는 대화 id 를 아는 셸의 로컬 대화(Claude Code·Codex)만 — 커넥터 경로는 할 일 있는 알림을 처리하지 않고 사용자에게 알린다(처리는 Claude Code·Codex 에서) |
 | `~/axe-cli/axe inbox attach` | CLI 전용 | 실시간 깨움은 셸에서 붙은 로컬 대화만 — 커넥터 경로는 작업 단위마다 inbox_list 로 새 알림을 본다 |
+| `~/axe-cli/axe inbox send` | AXE 커넥터 `inbox_send_message` `{"recipient_email":"…","body":"…","request_id":"<새 UUID v4>"}` | AXE 메시지가 기본이고 할 일은 만들지 않는다. 결과를 모르면 같은 request_id 로 다시 부른다. Teams·메일은 사람이 그 이름을 말했을 때만 |
 | `~/axe-cli/axe whoami` | AXE 커넥터 `whoami` | 신원 = AXE 커넥터에 로그인한 회사 Microsoft 계정 |
 | `~/axe-cli/axe whoami --services` | AXE 커넥터 `axe_accounts` — 계정마다 쓸 수 있는 서비스가 나온다 |  |
 | `~/axe-cli/axe access show` | AXE 커넥터 `access_show` (email) | --user → email |
@@ -84,7 +85,7 @@ description: AXE Labs 플랫폼(axelabs) — AXE 커넥터로 회사 데이터(�
 | `~/axe-cli/axe blueprint members` | AXE 커넥터 `list_members` |  |
 | `~/axe-cli/axe mail` | AXE 커넥터 `get_mail_identity`·`list_mail_folders`·`list_mail_messages`·`get_mail_message`·`prepare_mail_move`·`get_mail_operation`·`execute_mail_move`·`cancel_mail_operation` | 메일 첨부를 frame 증빙으로 올리기 = AXE 커넥터 `axe_mail_attachments_to_frame` — 한 번에 20건까지, 응답에 `remaining` 이 있으면 그것으로 다시 부른다. 메일 옮기기 실행은 메일함 주인이 이 대화에서 승인한 뒤에만 |
 | `~/axe-cli/axe drive` | AXE 커넥터 `graph_onedrive` (action search·ls·get) · `graph_onedrive_put` | 파일을 로컬에 저장하거나 로컬 파일을 올리는 일은 셸이 필요하다 |
-| `~/axe-cli/axe teams` | AXE 커넥터 `list_teams_chats`·`read_teams_chat`·`send_teams_message`·`create_teams_chat`·`add_teams_chat_member` | 보내기·방 만들기는 관리자 도구 |
+| `~/axe-cli/axe teams` | AXE 커넥터 `list_teams_chats`·`read_teams_chat`·`send_teams_message`·`create_teams_chat`·`add_teams_chat_member` | 보내기·방 만들기는 관리자 도구 — 사람이 Teams 를 말했을 때만 보낸다(기본은 AXE 메시지 `inbox send`) |
 | `~/axe-cli/axe login` | AXE 커넥터 `axe_link_account` (email) | 다른 계정을 더할 때 — 그 계정 주인이 돌려받은 링크를 브라우저에서 그 계정으로 로그인해 승인해야 쓸 수 있다. 연동은 승인 뒤 90일 유효하고, 회사마다 사람 계정 하나만 연동된다. 커넥터 자체의 로그인은 회사 Microsoft 계정이 대신한다 |
 | `~/axe-cli/axe use` | `axe_call`·`axe_tools` 의 `account` 에 그 계정 메일 | 대화에 고정되지 않는다 — 매 호출에 준다. 쓸 수 있는 계정 = `axe_accounts`. 빼면 커넥터에 로그인한 계정 |
 | `~/axe-cli/axe accounts` | AXE 커넥터 `axe_accounts` | 연동 끊기 = `axe_unlink_account` (email) |
@@ -104,4 +105,4 @@ description: AXE Labs 플랫폼(axelabs) — AXE 커넥터로 회사 데이터(�
 스킬이나 요청이 스크립트 실행·로컬 파일·에이전트 CLI 를 요구하는데 대응표에 커넥터가 없으면, 이 대화에서는 할 수 없다고 한 줄로 말하고 Claude Code(데스크톱 앱 Code 탭)나 Codex 에서 하라고 안내한다. 추측으로 지어내지 않는다.
 
 ---
-생성: axe agent 0.1.176 · 지침 v32 (customer) — 손으로 고치지 않는다; 원본은 에이전트 CLI.
+생성: axe agent 0.1.178 · 지침 v33 (customer) — 손으로 고치지 않는다; 원본은 에이전트 CLI.
