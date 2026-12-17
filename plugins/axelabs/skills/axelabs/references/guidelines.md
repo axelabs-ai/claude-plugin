@@ -1,4 +1,4 @@
-<!-- AXE 에이전트 지침 v34 (customer) — axe agent 0.1.180 생성, 손으로 고치지 않는다 -->
+<!-- AXE 에이전트 지침 v34 (customer) — axe agent 0.1.181 생성, 손으로 고치지 않는다 -->
 ## AXE 플랫폼 진입
 
 - **플랫폼 데이터 조회 진입** → `~/axe-cli/axe <svc> guide` (읽기전용 오리엔테이션 — 이 계정에 열린 서비스는 `~/axe-cli/axe whoami --services` 로 본다; 컨텍스트 패널 "프롬프트 복사" 1행과 동일 명령. todo 쓰기 절차는 `~/axe-cli/axe blueprint todo guide`)
